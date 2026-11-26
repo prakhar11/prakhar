@@ -1,0 +1,891 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7fa">
+  <title>Login or Register | Smart Electronics</title>
+
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet">
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
+    rel="stylesheet">
+
+  <style>
+    :root {
+      --brand: #2457ee;
+      --ink: #17202e;
+      --muted: #77808e;
+      --line: #e9edf4;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      background:
+        radial-gradient(circle at 15% 10%, rgba(36, 87, 238, .09), transparent 28%),
+        #f5f7fa;
+      color: var(--ink);
+      font-family: Arial, sans-serif;
+    }
+
+    .topbar {
+      padding: 18px 24px;
+      background: rgba(255, 255, 255, .9);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--ink);
+      font-size: 17px;
+      font-weight: 800;
+      text-decoration: none;
+    }
+
+    .brand:hover { color: var(--ink); }
+
+    .brand-icon {
+      display: grid;
+      width: 38px;
+      height: 38px;
+      place-items: center;
+      border-radius: 11px;
+      background: var(--brand);
+      color: #fff;
+    }
+
+    main {
+      flex: 1;
+      display: grid;
+      place-items: center;
+      padding: 32px 16px;
+    }
+
+    .auth-card {
+      width: 100%;
+      max-width: 560px;
+      padding: 32px;
+      border: 1px solid rgba(233, 237, 244, .9);
+      border-radius: 18px;
+      background: #fff;
+      box-shadow: 0 18px 55px rgba(24, 39, 75, .09);
+    }
+
+    .auth-heading {
+      margin-bottom: 24px;
+      text-align: center;
+    }
+
+    .auth-heading h1 {
+      margin: 0 0 8px;
+      font-size: 27px;
+      font-weight: 800;
+      letter-spacing: -.6px;
+    }
+
+    .auth-heading p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .nav-tabs {
+      display: flex;
+      gap: 8px;
+      padding: 5px;
+      border: 0;
+      border-radius: 10px;
+      background: #f3f5f9;
+    }
+
+    .nav-tabs .nav-item { flex: 1; }
+
+    .nav-tabs .nav-link {
+      width: 100%;
+      border: 0;
+      border-radius: 7px;
+      color: #667085;
+      font-weight: 700;
+    }
+
+    .nav-tabs .nav-link.active {
+      background: #fff;
+      color: var(--brand);
+      box-shadow: 0 2px 8px rgba(25, 36, 64, .08);
+    }
+
+    .tab-content { padding-top: 22px; }
+
+    .form-label {
+      margin-bottom: 7px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .form-control,
+    .input-group-text {
+      min-height: 46px;
+      border-color: #dfe4ec;
+      border-radius: 8px;
+      font-size: 14px;
+    }
+
+    .form-control:focus {
+      border-color: var(--brand);
+      box-shadow: 0 0 0 .2rem rgba(36, 87, 238, .12);
+    }
+
+    textarea.form-control {
+      min-height: 96px;
+      resize: vertical;
+    }
+
+    .btn-primary {
+      min-height: 46px;
+      border-color: var(--brand);
+      border-radius: 8px;
+      background: var(--brand);
+      font-weight: 700;
+    }
+
+    .btn-primary:hover {
+      border-color: #1946d0;
+      background: #1946d0;
+    }
+
+    .helper-text {
+      margin-top: 5px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .auth-note {
+      margin: 19px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+      text-align: center;
+    }
+
+    .auth-note a {
+      color: var(--brand);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .auth-note a:hover { text-decoration: underline; }
+
+    .logo-preview {
+      display: none;
+      width: 96px;
+      height: 96px;
+      margin-top: 12px;
+      padding: 5px;
+      object-fit: contain;
+      border: 1px solid #dfe4ec;
+      border-radius: 10px;
+      background: #fff;
+    }
+
+    .status-message {
+      display: none;
+      margin-top: 16px;
+      padding: 11px 13px;
+      border-radius: 8px;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .status-message.show { display: block; }
+    .status-message.info { background: #edf2ff; color: #2148b8; }
+    .status-message.error { background: #fff0f0; color: #a52a2a; }
+    .status-message.success { background: #d1e7dd; color: #0f5132; }
+
+    .resend-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 14px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .text-button {
+      padding: 0;
+      border: 0;
+      background: none;
+      color: var(--brand);
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .text-button:disabled {
+      color: #929baa;
+      cursor: not-allowed;
+    }
+
+    #loginOtpStep,
+    #registerOtpStep,
+    #successSection {
+      display: none;
+    }
+
+    .shop-summary {
+      margin-top: 20px;
+      padding: 16px;
+      border-radius: 10px;
+      background: #f8f9fa;
+      overflow-wrap: anywhere;
+    }
+
+    .shop-summary p { margin-bottom: 8px; }
+    .shop-summary p:last-child { margin-bottom: 0; }
+
+    .success-logo {
+      display: none;
+      width: 80px;
+      height: 80px;
+      margin: 0 auto 16px;
+      object-fit: contain;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      background: #fff;
+    }
+
+    .site-footer {
+      padding: 16px;
+      color: #8590a0;
+      font-size: 12px;
+      text-align: center;
+    }
+
+    @media (max-width: 480px) {
+      .topbar { padding: 14px 16px; }
+
+      .auth-card {
+        padding: 25px 20px;
+        border-radius: 14px;
+      }
+
+      .auth-heading h1 { font-size: 24px; }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html" aria-label="Smart Electronics home">
+      <span class="brand-icon" aria-hidden="true">
+        <i class="bi bi-lightning-charge-fill"></i>
+      </span>
+      <span>Smart Electronics</span>
+    </a>
+  </header>
+
+  <main>
+    <section class="auth-card" aria-labelledby="authHeading">
+      <div class="auth-heading">
+        <h1 id="authHeading">Welcome</h1>
+        <p>Log in or register your shop with Smart Electronics.</p>
+      </div>
+
+      <ul class="nav nav-tabs" id="authTabs" role="tablist">
+        <li class="nav-item" role="presentation">
+          <button
+            class="nav-link active"
+            id="loginTab"
+            data-bs-toggle="tab"
+            data-bs-target="#loginPanel"
+            type="button"
+            role="tab"
+            aria-controls="loginPanel"
+            aria-selected="true">
+            Login
+          </button>
+        </li>
+        <li class="nav-item" role="presentation">
+          <button
+            class="nav-link"
+            id="registerTab"
+            data-bs-toggle="tab"
+            data-bs-target="#registerPanel"
+            type="button"
+            role="tab"
+            aria-controls="registerPanel"
+            aria-selected="false">
+            Register
+          </button>
+        </li>
+      </ul>
+
+      <div class="tab-content">
+        <!-- Login tab -->
+        <div
+          class="tab-pane fade show active"
+          id="loginPanel"
+          role="tabpanel"
+          aria-labelledby="loginTab"
+          tabindex="0">
+
+          <form id="loginForm" novalidate>
+            <div id="loginMobileStep">
+              <div class="mb-3">
+                <label for="loginMobile" class="form-label">Mobile Number</label>
+                <div class="input-group">
+                  <span class="input-group-text">+91</span>
+                  <input
+                    type="tel"
+                    class="form-control"
+                    id="loginMobile"
+                    name="mobile"
+                    placeholder="10-digit mobile number"
+                    inputmode="numeric"
+                    autocomplete="tel-national"
+                    maxlength="10"
+                    pattern="[6-9][0-9]{9}"
+                    required>
+                </div>
+                <div class="helper-text">Enter your registered Indian mobile number.</div>
+              </div>
+
+              <button type="submit" class="btn btn-primary w-100">
+                Send OTP
+              </button>
+            </div>
+
+            <div id="loginOtpStep">
+              <p class="text-center text-muted mb-3">
+                Enter the OTP sent to <strong id="loginDisplayMobile"></strong>
+              </p>
+
+              <div class="mb-3">
+                <label for="loginOtp" class="form-label">One-Time Password</label>
+                <input
+                  type="text"
+                  class="form-control text-center"
+                  id="loginOtp"
+                  inputmode="numeric"
+                  autocomplete="one-time-code"
+                  maxlength="6"
+                  pattern="[0-9]{6}"
+                  placeholder="Enter 6-digit OTP"
+                  required>
+                <div class="helper-text text-center">
+                  Demo OTP: <strong>123456</strong>
+                </div>
+              </div>
+
+              <button type="submit" class="btn btn-primary w-100">
+                Verify OTP
+              </button>
+
+              <div class="resend-row">
+                <span id="loginResendTimer">Resend available in 30 seconds.</span>
+                <button
+                  type="button"
+                  class="text-button"
+                  id="loginResendButton"
+                  disabled>
+                  Resend OTP
+                </button>
+              </div>
+            </div>
+
+            <div id="loginStatus" class="status-message" role="status" aria-live="polite"></div>
+
+            <p class="auth-note">
+              New to Smart Electronics?
+              <a href="#registerPanel" data-bs-toggle="tab" data-bs-target="#registerPanel">
+                Register your shop
+              </a>
+            </p>
+          </form>
+        </div>
+
+        <!-- Register tab -->
+        <div
+          class="tab-pane fade"
+          id="registerPanel"
+          role="tabpanel"
+          aria-labelledby="registerTab"
+          tabindex="0">
+
+          <form id="registerForm" novalidate>
+            <div id="registerDetailsStep">
+              <div class="mb-3">
+                <label for="shopkeeperName" class="form-label">Shopkeeper Name</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="shopkeeperName"
+                  name="shopkeeper_name"
+                  placeholder="Enter shopkeeper's full name"
+                  autocomplete="name"
+                  required>
+                <div class="invalid-feedback">Please enter the shopkeeper's name.</div>
+              </div>
+
+              <div class="mb-3">
+                <label for="registerMobile" class="form-label">Mobile Number</label>
+                <div class="input-group">
+                  <span class="input-group-text">+91</span>
+                  <input
+                    type="tel"
+                    class="form-control"
+                    id="registerMobile"
+                    name="mobile"
+                    placeholder="10-digit mobile number"
+                    inputmode="numeric"
+                    autocomplete="tel-national"
+                    maxlength="10"
+                    pattern="[6-9][0-9]{9}"
+                    required>
+                </div>
+                <div class="helper-text">Enter a valid 10-digit Indian mobile number.</div>
+                <div class="invalid-feedback">Enter a valid Indian mobile number.</div>
+              </div>
+
+              <div class="mb-3">
+                <label for="shopName" class="form-label">Shop Name</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="shopName"
+                  name="shop_name"
+                  placeholder="Example: Smart Electronics"
+                  required>
+                <div class="invalid-feedback">Please enter the shop name.</div>
+              </div>
+
+              <div class="mb-3">
+                <label for="shopAddress" class="form-label">Shop Address</label>
+                <textarea
+                  class="form-control"
+                  id="shopAddress"
+                  name="shop_address"
+                  rows="3"
+                  placeholder="Enter complete shop address"
+                  required></textarea>
+                <div class="invalid-feedback">Please enter the shop address.</div>
+              </div>
+
+              <div class="row">
+                <div class="col-sm-7 mb-3">
+                  <label for="shopCity" class="form-label">City</label>
+                  <input
+                    type="text"
+                    class="form-control"
+                    id="shopCity"
+                    name="city"
+                    placeholder="Enter city"
+                    required>
+                  <div class="invalid-feedback">Please enter the city.</div>
+                </div>
+
+                <div class="col-sm-5 mb-3">
+                  <label for="shopPincode" class="form-label">Pincode</label>
+                  <input
+                    type="text"
+                    class="form-control"
+                    id="shopPincode"
+                    name="pincode"
+                    placeholder="6-digit pincode"
+                    inputmode="numeric"
+                    maxlength="6"
+                    pattern="[0-9]{6}"
+                    required>
+                  <div class="invalid-feedback">Enter a valid 6-digit pincode.</div>
+                </div>
+              </div>
+
+              <div class="mb-4">
+                <label for="shopLogo" class="form-label">Shop Logo (Optional)</label>
+                <input
+                  type="file"
+                  class="form-control"
+                  id="shopLogo"
+                  name="shop_logo"
+                  accept="image/png,image/jpeg,image/webp">
+                <div class="helper-text">JPG, PNG, or WEBP. Maximum size: 2 MB.</div>
+                <img id="logoPreview" class="logo-preview" alt="Shop logo preview">
+              </div>
+
+              <button type="submit" class="btn btn-primary w-100">
+                Continue to OTP
+              </button>
+            </div>
+
+            <div id="registerOtpStep">
+              <p class="text-center text-muted mb-3">
+                Enter the OTP sent to <strong id="registerDisplayMobile"></strong>
+              </p>
+
+              <div class="mb-3">
+                <label for="registerOtp" class="form-label">One-Time Password</label>
+                <input
+                  type="text"
+                  class="form-control text-center"
+                  id="registerOtp"
+                  inputmode="numeric"
+                  autocomplete="one-time-code"
+                  maxlength="6"
+                  pattern="[0-9]{6}"
+                  placeholder="Enter 6-digit OTP"
+                  required>
+                <div class="helper-text text-center">
+                  Demo OTP: <strong>123456</strong>
+                </div>
+              </div>
+
+              <button type="submit" class="btn btn-primary w-100">
+                Verify OTP and Register
+              </button>
+
+              <div class="resend-row">
+                <span id="registerResendTimer">Resend available in 30 seconds.</span>
+                <button
+                  type="button"
+                  class="text-button"
+                  id="registerResendButton"
+                  disabled>
+                  Resend OTP
+                </button>
+              </div>
+            </div>
+
+            <div id="registerStatus" class="status-message" role="status" aria-live="polite"></div>
+
+            <p class="auth-note">
+              Already registered?
+              <a href="#loginPanel" data-bs-toggle="tab" data-bs-target="#loginPanel">
+                Log in
+              </a>
+            </p>
+          </form>
+        </div>
+      </div>
+
+      <!-- Registration success -->
+      <section id="successSection" aria-labelledby="successHeading">
+        <div class="text-center">
+          <div class="display-5 mb-2" aria-hidden="true">✅</div>
+          <h2 class="h3 text-success" id="successHeading">Registration Successful</h2>
+          <p class="text-muted">Your shop registration is complete.</p>
+        </div>
+
+        <div class="shop-summary">
+          <img id="successLogo" class="success-logo" alt="Shop logo">
+          <p><strong>Shopkeeper:</strong> <span id="summaryName"></span></p>
+          <p><strong>Shop:</strong> <span id="summaryShop"></span></p>
+          <p><strong>Mobile:</strong> <span id="summaryMobile"></span></p>
+          <p><strong>Address:</strong> <span id="summaryAddress"></span></p>
+          <p><strong>City:</strong> <span id="summaryCity"></span></p>
+          <p><strong>Pincode:</strong> <span id="summaryPincode"></span></p>
+        </div>
+
+        <button type="button" class="btn btn-primary w-100 mt-3" id="dashboardButton">
+          Go to Shopkeeper Dashboard
+        </button>
+      </section>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    © <span id="currentYear"></span> Smart Electronics. All rights reserved.
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    "use strict";
+
+    const DEMO_OTP = "123456";
+    let shopData = null;
+    let logoDataUrl = "";
+    let loginTimer = null;
+    let registerTimer = null;
+
+    const loginForm = document.getElementById("loginForm");
+    const registerForm = document.getElementById("registerForm");
+
+    const loginMobile = document.getElementById("loginMobile");
+    const registerMobile = document.getElementById("registerMobile");
+    const shopPincode = document.getElementById("shopPincode");
+    const loginOtp = document.getElementById("loginOtp");
+    const registerOtp = document.getElementById("registerOtp");
+
+    document.getElementById("currentYear").textContent =
+      new Date().getFullYear();
+
+    function showMessage(elementId, message, type) {
+      const element = document.getElementById(elementId);
+      element.textContent = message;
+      element.className = `status-message show ${type}`;
+    }
+
+    function clearMessage(elementId) {
+      const element = document.getElementById(elementId);
+      element.textContent = "";
+      element.className = "status-message";
+    }
+
+    function makeDigitsOnly(input, maxLength) {
+      input.addEventListener("input", () => {
+        input.value = input.value.replace(/\D/g, "").slice(0, maxLength);
+      });
+    }
+
+    makeDigitsOnly(loginMobile, 10);
+    makeDigitsOnly(registerMobile, 10);
+    makeDigitsOnly(shopPincode, 6);
+    makeDigitsOnly(loginOtp, 6);
+    makeDigitsOnly(registerOtp, 6);
+
+    function startResendTimer(buttonId, timerId, timerName) {
+      clearInterval(timerName);
+
+      const button = document.getElementById(buttonId);
+      const timer = document.getElementById(timerId);
+      let seconds = 30;
+
+      button.disabled = true;
+      timer.textContent = `Resend available in ${seconds} seconds.`;
+
+      const interval = setInterval(() => {
+        seconds -= 1;
+
+        if (seconds <= 0) {
+          clearInterval(interval);
+          button.disabled = false;
+          timer.textContent = "You can request another OTP.";
+          return;
+        }
+
+        timer.textContent = `Resend available in ${seconds} seconds.`;
+      }, 1000);
+
+      return interval;
+    }
+
+    // Login: request demo OTP, then verify.
+    loginForm.addEventListener("submit", event => {
+      event.preventDefault();
+
+      const otpStep = document.getElementById("loginOtpStep");
+      const mobileStep = document.getElementById("loginMobileStep");
+
+      if (otpStep.style.display !== "block") {
+        if (!loginMobile.checkValidity()) {
+          loginMobile.reportValidity();
+          return;
+        }
+
+        document.getElementById("loginDisplayMobile").textContent =
+          `+91 ${loginMobile.value}`;
+
+        mobileStep.style.display = "none";
+        otpStep.style.display = "block";
+
+        showMessage(
+          "loginStatus",
+          "Demo mode: use OTP 123456. Real SMS delivery needs a backend.",
+          "info"
+        );
+
+        loginTimer = startResendTimer(
+          "loginResendButton",
+          "loginResendTimer",
+          loginTimer
+        );
+
+        loginOtp.focus();
+        return;
+      }
+
+      if (!loginOtp.checkValidity()) {
+        loginOtp.reportValidity();
+        return;
+      }
+
+      if (loginOtp.value !== DEMO_OTP) {
+        showMessage("loginStatus", "Incorrect OTP. Please enter 123456.", "error");
+        return;
+      }
+
+      showMessage(
+        "loginStatus",
+        "OTP verified. Connect this step to your backend to complete login.",
+        "success"
+      );
+    });
+
+    document.getElementById("loginResendButton").addEventListener("click", () => {
+      showMessage("loginStatus", "Demo OTP resent. Use 123456.", "info");
+      loginTimer = startResendTimer(
+        "loginResendButton",
+        "loginResendTimer",
+        loginTimer
+      );
+    });
+
+    // Shop logo preview and validation.
+    document.getElementById("shopLogo").addEventListener("change", event => {
+      const file = event.target.files[0];
+      const preview = document.getElementById("logoPreview");
+
+      logoDataUrl = "";
+      preview.removeAttribute("src");
+      preview.style.display = "none";
+
+      if (!file) return;
+
+      const allowedTypes = ["image/jpeg", "image/png", "image/webp"];
+
+      if (!allowedTypes.includes(file.type)) {
+        alert("Please select a JPG, PNG, or WEBP image.");
+        event.target.value = "";
+        return;
+      }
+
+      if (file.size > 2 * 1024 * 1024) {
+        alert("The shop logo must be smaller than 2 MB.");
+        event.target.value = "";
+        return;
+      }
+
+      const reader = new FileReader();
+
+      reader.addEventListener("load", () => {
+        logoDataUrl = String(reader.result);
+        preview.src = logoDataUrl;
+        preview.style.display = "block";
+      });
+
+      reader.readAsDataURL(file);
+    });
+
+    // Registration: validate details, request OTP, then verify.
+    registerForm.addEventListener("submit", event => {
+      event.preventDefault();
+
+      const detailsStep = document.getElementById("registerDetailsStep");
+      const otpStep = document.getElementById("registerOtpStep");
+
+      if (otpStep.style.display !== "block") {
+        clearMessage("registerStatus");
+
+        if (!registerForm.checkValidity()) {
+          registerForm.classList.add("was-validated");
+          registerForm.reportValidity();
+          return;
+        }
+
+        shopData = {
+          name: document.getElementById("shopkeeperName").value.trim(),
+          mobile: registerMobile.value.trim(),
+          shop_name: document.getElementById("shopName").value.trim(),
+          shop_address: document.getElementById("shopAddress").value.trim(),
+          city: document.getElementById("shopCity").value.trim(),
+          pincode: shopPincode.value.trim()
+        };
+
+        document.getElementById("registerDisplayMobile").textContent =
+          `+91 ${shopData.mobile}`;
+
+        detailsStep.style.display = "none";
+        otpStep.style.display = "block";
+
+        showMessage(
+          "registerStatus",
+          "Demo mode: use OTP 123456. Real SMS delivery needs a backend.",
+          "info"
+        );
+
+        registerTimer = startResendTimer(
+          "registerResendButton",
+          "registerResendTimer",
+          registerTimer
+        );
+
+        registerOtp.focus();
+        return;
+      }
+
+      if (!registerOtp.checkValidity()) {
+        registerOtp.reportValidity();
+        return;
+      }
+
+      if (registerOtp.value !== DEMO_OTP) {
+        showMessage("registerStatus", "Incorrect OTP. Please enter 123456.", "error");
+        return;
+      }
+
+      completeRegistration();
+    });
+
+    document.getElementById("registerResendButton").addEventListener("click", () => {
+      showMessage("registerStatus", "Demo OTP resent. Use 123456.", "info");
+      registerTimer = startResendTimer(
+        "registerResendButton",
+        "registerResendTimer",
+        registerTimer
+      );
+    });
+
+    function completeRegistration() {
+      document.getElementById("summaryName").textContent = shopData.name;
+      document.getElementById("summaryShop").textContent = shopData.shop_name;
+      document.getElementById("summaryMobile").textContent =
+        `+91 ${shopData.mobile}`;
+      document.getElementById("summaryAddress").textContent =
+        shopData.shop_address;
+      document.getElementById("summaryCity").textContent = shopData.city;
+      document.getElementById("summaryPincode").textContent = shopData.pincode;
+
+      const successLogo = document.getElementById("successLogo");
+
+      if (logoDataUrl) {
+        successLogo.src = logoDataUrl;
+        successLogo.style.display = "block";
+      } else {
+        successLogo.style.display = "none";
+      }
+
+      try {
+        localStorage.setItem("shopkeeperData", JSON.stringify(shopData));
+        localStorage.setItem("shopkeeperVerified", "true");
+
+        if (logoDataUrl) {
+          localStorage.setItem("shopLogo", logoDataUrl);
+        } else {
+          localStorage.removeItem("shopLogo");
+        }
+      } catch (error) {
+        console.warn("Registration data could not be saved in browser storage.", error);
+      }
+
+      clearInterval(registerTimer);
+
+      document.getElementById("authTabs").style.display = "none";
+      document.querySelector(".tab-content").style.display = "none";
+      document.getElementById("successSection").style.display = "block";
+      document.getElementById("authHeading").textContent = "Shop Registration";
+    }
+
+    document.getElementById("dashboardButton").addEventListener("click", () => {
+      window.location.href = "shopkeeper-dashboard.html";
+    });
+  </script>
+</body>
+</html>
